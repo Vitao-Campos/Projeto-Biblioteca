@@ -37,7 +37,7 @@ function adicionarLivro(títulos: string, autor: string, anopubli: number, qtdp�
     console.log(`Livro "${títulos}" adicionado à biblioteca!`);
 }
 //Função para remover livros
-function removerLivro (índice: number: void {
+function removerLivro (índice: number): void {
     if (índice < 0 || índice >= título.length) {
         console.log('Índice ínvalido');
         return;
