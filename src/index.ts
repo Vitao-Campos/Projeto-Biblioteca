@@ -1,0 +1,24 @@
+const título: string[] = [];
+const autores: string[] = [];
+const ano: number[] = [];
+const páginas: number[] = [];
+const lido: boolean[] = [];
+const avaliações: number[] = []; // 0 = não lido, 1-5 = nota de avaliação
+//Dados dos livros
+título.push('O Hobbit', 'Clean Code', '1984', 'Dom Casmurro', 'O nome do vento');
+autores.push('J.R.R. Tolkien', 'Robert C. Martin', 'George Orwell', 'Machado de Assis', 'Patrick Rothfuss');
+ano.push(1937, 2008, 1949, 1899, 2007);
+páginas.push(310, 464, 328, 256, 662);
+lido.push(true, true, false, true, false);
+avaliações.push(5, 4, 0, 5, 0);
+//Função para exibir os livros
+function exibirBiblioteca(): void {
+    console.log('\n === Minha Biblioteca: === \n');
+    título.forEach((título, i) => {
+        const status = lido[i]
+        ? `LIDO (${avaliações[i]}/5)`
+        : 'PENDENTE';
+        console.log(`${i+1}. ${título} (${ano[i]}) - ${autores[i]} - ${páginas[i]} pág - ${status}`);
+    });
+    }
+exibirBiblioteca();
