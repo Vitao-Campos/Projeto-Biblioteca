@@ -11,6 +11,7 @@ ano.push(1937, 2008, 1949, 1899, 2007);
 páginas.push(310, 464, 328, 256, 662);
 lido.push(true, true, false, true, false);
 avaliações.push(5, 4, 0, 5, 0);
+
 //Função para exibir os livros
 function exibirBiblioteca(): void {
     console.log('\n === Minha Biblioteca: === \n');
@@ -22,6 +23,7 @@ function exibirBiblioteca(): void {
     });
     }
 exibirBiblioteca();
+
 //Função para adicionar livros
 function adicionarLivro(títulos: string, autor: string, anopubli: number, qtdpáginas: number): void {
     if (anopubli <=0 || qtdpáginas <= 0) {
@@ -36,6 +38,9 @@ function adicionarLivro(títulos: string, autor: string, anopubli: number, qtdp�
     avaliações.push(0);
     console.log(`Livro "${títulos}" adicionado à biblioteca!`);
 }
+//adicionarLivro('Harry Potter', 'J.K. Rowling', 1997, 223);
+//exibirBiblioteca();
+
 //Função para remover livros
 function removerLivro (índice: number): void {
     if (índice < 0 || índice >= título.length) {
@@ -51,3 +56,8 @@ lido.splice(índice, 1);
 avaliações.splice(índice, 1);
 console.log(`Livro "${nome}" removido da biblioteca!`);
 }
+//removerLivro(2); // remove o terceiro livro (índice começa em 0)
+//exibirBiblioteca();
+
+
+
