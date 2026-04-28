@@ -108,3 +108,9 @@ function listarPendentes(): string[] {
 }
 console.log("Livros lidos:", listarLidos());
 console.log("Livros pendentes:", listarPendentes());
+
+// Função total de livros
+function totalLivros(): number {
+  return titulo.length;
+}
+console.log("Total de livros:", totalLivros());
