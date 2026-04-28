@@ -98,3 +98,13 @@ function marcarComoLido(indice: number, avaliacao: number): void {
 //marcarComoLido(2, 4); // marca "1984" como lido com avaliação 4
 //exibirBiblioteca();
 
+// Função para listar livros lidos e pendentes
+function listarLidos(): string[] {
+  return titulo.filter((_, i) => lido[i] === true);
+}
+
+function listarPendentes(): string[] {
+  return titulo.filter((_, i) => lido[i] === false);
+}
+console.log("Livros lidos:", listarLidos());
+console.log("Livros pendentes:", listarPendentes());
