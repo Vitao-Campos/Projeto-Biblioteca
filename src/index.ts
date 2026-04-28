@@ -78,8 +78,23 @@ function listarPorAutor(autor: string): string[] {
     autores[i].toLowerCase().includes(autor.toLowerCase())
   );
 }
-
 //console.log(buscarPorTitulo("1984"));    // [2]
 //console.log(listarPorAutor("christopher")); // ['Eragon', 'Eldest']
 
+// Função para marcar livro como lido e avaliar
+function marcarComoLido(indice: number, avaliacao: number): void {
+    if (indice < 0 || indice >= titulo.length) {
+        console.log('Índice inválido');
+        return;
+    }
+    if (avaliacao < 1 || avaliacao > 5) {
+        console.log('Avaliação deve ser entre 1 e 5');
+        return;
+    }
+    lido[indice] = true;
+    avaliacoes[indice] = avaliacao;
+    console.log(`Livro "${titulo[indice]}" marcado como lido com avaliação ${avaliacao}/5!`);
+}
+//marcarComoLido(2, 4); // marca "1984" como lido com avaliação 4
+//exibirBiblioteca();
 
