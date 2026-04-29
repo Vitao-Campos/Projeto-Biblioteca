@@ -39,7 +39,7 @@ function adicionarLivro(titulos: string, autor: string, anopubli: number, qtdpag
     console.log(`Livro "${titulos}" adicionado à biblioteca!`);
 }
 //adicionarLivro('Harry Potter', 'J.K. Rowling', 1997, 223);
-//adicionarLivro('Eragon', 'Christopher Paolini', 2003, 500);
+adicionarLivro('Eragon', 'Christopher Paolini', 2003, 500);
 //adicionarLivro('Eldest', 'Christopher Paolini', 2005, 600);
 //exibirBiblioteca();
 
@@ -95,7 +95,7 @@ function marcarComoLido(indice: number, avaliacao: number): void {
     avaliacoes[indice] = avaliacao;
     console.log(`Livro "${titulo[indice]}" marcado como lido com avaliação ${avaliacao}/5!`);
 }
-//marcarComoLido(2, 4); // marca "1984" como lido com avaliação 4
+marcarComoLido(5, 5); // marca "Eragon" como lido com avaliação 5
 //exibirBiblioteca();
 
 // Função para listar livros lidos e pendentes
@@ -114,3 +114,64 @@ function totalLivros(): number {
   return titulo.length;
 }
 console.log("Total de livros:", totalLivros());
+
+// função total de livros lidos
+function totalLidos(): number {
+  return lido.filter(status => status === true).length;
+}
+console.log("Total de livros lidos:", totalLidos());
+
+// Função percentual de livros lidos
+function percentualLidos(): number {
+  const total = totalLivros();
+  if (total === 0) return 0;
+  return (totalLidos() / total) * 100;
+}
+console.log("Percentual de livros lidos:", percentualLidos());
+
+// função de média de avaliação dos livros lidos
+function mediaAvaliacoes(): number {
+  const avaliacoesLidos = avaliacoes.filter((_, i) => lido[i] === true);
+  if (avaliacoesLidos.length === 0) return 0;
+  const soma = avaliacoesLidos.reduce((acc, val) => acc + val, 0);
+  return soma / avaliacoesLidos.length;
+}
+console.log("Média de avaliações dos livros lidos:", mediaAvaliacoes());
+
+// Função de maiores avaliações
+function livrosMelhorAvaliados(): string[] {
+  const resultado = avaliacoes.reduce(
+    (acc, avaliacao, i) => {
+      if (!lido[i]) return acc;
+
+      if (avaliacao > acc.maior) {
+        return {
+          maior: avaliacao,
+          titulos: [titulo[i]]
+        };
+      }
+
+      if (avaliacao === acc.maior) {
+        return {
+          ...acc,
+          titulos: [...acc.titulos, titulo[i]]
+        };
+      }
+
+      return acc;
+    },
+    { maior: -Infinity, titulos: [] as string[] }
+  );
+
+  return resultado.titulos;
+}
+console.log("Livros melhor avaliados:", livrosMelhorAvaliados());
+
+// Função para contar total de páginas lidas
+function totalPaginasLidas(): number {
+  return paginas
+    .filter((_, i) => lido[i] === true)
+    .reduce((soma, pg) => soma + pg, 0);
+}
+console.log("Total de páginas lidas:", totalPaginasLidas());
+
