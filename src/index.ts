@@ -106,20 +106,20 @@ function listarLidos(): string[] {
 function listarPendentes(): string[] {
   return titulo.filter((_, i) => lido[i] === false);
 }
-console.log("Livros lidos:", listarLidos());
+//console.log("Livros lidos:", listarLidos());
 console.log("Livros pendentes:", listarPendentes());
 
 // Função total de livros
 function totalLivros(): number {
   return titulo.length;
 }
-console.log("Total de livros:", totalLivros());
+//console.log("Total de livros:", totalLivros());
 
 // função total de livros lidos
 function totalLidos(): number {
   return lido.filter(status => status === true).length;
 }
-console.log("Total de livros lidos:", totalLidos());
+//console.log("Total de livros lidos:", totalLidos());
 
 // Função percentual de livros lidos
 function percentualLidos(): number {
@@ -127,7 +127,7 @@ function percentualLidos(): number {
   if (total === 0) return 0;
   return (totalLidos() / total) * 100;
 }
-console.log("Percentual de livros lidos:", percentualLidos());
+//console.log("Percentual de livros lidos:", percentualLidos());
 
 // função de média de avaliação dos livros lidos
 function mediaAvaliacoes(): number {
@@ -136,7 +136,7 @@ function mediaAvaliacoes(): number {
   const soma = avaliacoesLidos.reduce((acc, val) => acc + val, 0);
   return soma / avaliacoesLidos.length;
 }
-console.log("Média de avaliações dos livros lidos:", mediaAvaliacoes());
+//console.log("Média de avaliações dos livros lidos:", mediaAvaliacoes());
 
 // Função de maiores avaliações
 function livrosMelhorAvaliados(): string[] {
@@ -165,7 +165,7 @@ function livrosMelhorAvaliados(): string[] {
 
   return resultado.titulos;
 }
-console.log("Livros melhor avaliados:", livrosMelhorAvaliados());
+//console.log("Livros melhor avaliados:", livrosMelhorAvaliados());
 
 // Função para contar total de páginas lidas
 function totalPaginasLidas(): number {
@@ -175,3 +175,13 @@ function totalPaginasLidas(): number {
 }
 console.log("Total de páginas lidas:", totalPaginasLidas());
 
+function exibirEstatisticas(): void {
+  console.log("\n=== ESTATÍSTICAS ===");
+  console.log(`Total de livros: ${totalLivros()}`);
+  console.log(`Livros lidos: ${totalLidos()} (${percentualLidos().toFixed(2)}%)`);
+  console.log(`Média das avaliações: ${mediaAvaliacoes().toFixed(2)}`);
+  console.log(`Livro melhor avaliado: ${livrosMelhorAvaliados().join(', ')}`);
+  console.log(`Total de páginas lidas: ${totalPaginasLidas()}`);
+}
+
+exibirEstatisticas();
