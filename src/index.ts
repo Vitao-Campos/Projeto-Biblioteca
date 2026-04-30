@@ -14,7 +14,7 @@ avaliacoes.push(5, 4, 0, 5, 0);
 
 //Função para exibir os livros
 function exibirBiblioteca(): void {
-    console.log('\n === Minha Biblioteca: === \n');
+    console.log('\n === Minha Biblioteca: ===');
     titulo.forEach((titulo, i) => {
         const status = lido[i]
         ? `LIDO (${avaliacoes[i]}/5)`
@@ -78,7 +78,7 @@ function listarPorAutor(autor: string): string[] {
     autores[i].toLowerCase().includes(autor.toLowerCase())
   );
 }
-console.log(buscarPorTitulo("1984"));    // [2]
+console.log(buscarPorTitulo("harry potter"));    // [4]
 console.log(listarPorAutor("christopher")); // ['Eragon', 'Eldest']
 
 // Função para marcar livro como lido e avaliar
