@@ -38,10 +38,10 @@ function adicionarLivro(titulos: string, autor: string, anopubli: number, qtdpag
     avaliacoes.push(0);
     console.log(`Livro "${titulos}" adicionado à biblioteca!`);
 }
-//adicionarLivro('Harry Potter', 'J.K. Rowling', 1997, 223);
+adicionarLivro('Harry Potter', 'J.K. Rowling', 1997, 223);
 adicionarLivro('Eragon', 'Christopher Paolini', 2003, 500);
-//adicionarLivro('Eldest', 'Christopher Paolini', 2005, 600);
-//exibirBiblioteca();
+adicionarLivro('Eldest', 'Christopher Paolini', 2005, 600);
+exibirBiblioteca();
 
 //Função para remover livros
 function removerLivro (indice: number): void {
@@ -58,8 +58,8 @@ lido.splice(indice, 1);
 avaliacoes.splice(indice, 1);
 console.log(`Livro "${nome}" removido da biblioteca!`);
 }
-//removerLivro(2); // remove o terceiro livro, 1984 (índice começa em 0)
-//exibirBiblioteca();
+removerLivro(2); // remove o terceiro livro, 1984 (índice começa em 0)
+exibirBiblioteca();
 
 //Função para buscar livro por título
 function buscarPorTitulo(termo: string): number[] {
@@ -78,8 +78,8 @@ function listarPorAutor(autor: string): string[] {
     autores[i].toLowerCase().includes(autor.toLowerCase())
   );
 }
-//console.log(buscarPorTitulo("1984"));    // [2]
-//console.log(listarPorAutor("christopher")); // ['Eragon', 'Eldest']
+console.log(buscarPorTitulo("1984"));    // [2]
+console.log(listarPorAutor("christopher")); // ['Eragon', 'Eldest']
 
 // Função para marcar livro como lido e avaliar
 function marcarComoLido(indice: number, avaliacao: number): void {
@@ -96,7 +96,7 @@ function marcarComoLido(indice: number, avaliacao: number): void {
     console.log(`Livro "${titulo[indice]}" marcado como lido com avaliação ${avaliacao}/5!`);
 }
 marcarComoLido(5, 5); // marca "Eragon" como lido com avaliação 5
-//exibirBiblioteca();
+exibirBiblioteca();
 
 // Função para listar livros lidos e pendentes
 function listarLidos(): string[] {
@@ -175,6 +175,7 @@ function totalPaginasLidas(): number {
 }
 console.log("Total de páginas lidas:", totalPaginasLidas());
 
+// Função para exibir estatísticas gerais da biblioteca
 function exibirEstatisticas(): void {
   console.log("\n=== ESTATÍSTICAS ===");
   console.log(`Total de livros: ${totalLivros()}`);
@@ -185,3 +186,31 @@ function exibirEstatisticas(): void {
 }
 
 exibirEstatisticas();
+
+// Função para exibir por década
+function exibirPorDecada(): void {
+  console.log("\n=== POR DÉCADA ===");
+
+  const grupos: { decada: number; livros: string[] }[] = [];
+
+  titulo.forEach((titulo, i) => {
+    const decada = Math.floor(ano[i] / 10) * 10;
+
+    let grupo = grupos.find(g => g.decada === decada);
+
+    if (!grupo) {
+      grupo = { decada, livros: [] };
+      grupos.push(grupo);
+    }
+
+    grupo.livros.push(titulo);
+  });
+
+  grupos.sort((a, b) => a.decada - b.decada);
+
+  grupos.forEach(grupo => {
+    console.log(`${grupo.decada}s: ${grupo.livros.join(", ")}`);
+  });
+}
+
+exibirPorDecada();
